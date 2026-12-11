@@ -37,7 +37,6 @@ extern "C"
 }
 #endif
 #include "Arduino.h"
-//#include "EEPROM.h"
 #include "Watchdog_timer.h"
 #include "common.h"
 
@@ -172,8 +171,6 @@ void app_error_fault_handler(uint32_t id, uint32_t pc, uint32_t info)  // On ass
     }
 #endif
 
-#warning "Missing the configuration safe"
-//    configuration_save();
     NRF_LOG_FINAL_FLUSH();
 
     __disable_irq();
@@ -298,7 +295,6 @@ void hostPowerManagementEventHandler(kaleidoscope::plugin::HostPowerManagement::
 
 static void gpio_output_voltage_setup(void);
 static void init_gpio(void);
-//void reset_mcu(void);
 void yield(void);
 
 static result_t LEDManager_init(void)
@@ -472,9 +468,6 @@ static void init_gpio(void)
 void reset_mcu(void)
 {
     watchdog_timer.reset();
-
-#warning "Missing the configuration safe"
-//    configuration_save();
 
     sd_softdevice_disable();  // Disable SD.
 
