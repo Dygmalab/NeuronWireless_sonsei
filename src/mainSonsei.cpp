@@ -91,6 +91,7 @@ extern "C"
 #include "CapsWordDygma.h"
 #include "CombosDygma.h"
 #include "Config_manager.h"
+#include "DefaultLayerDygma.h"
 #include "DynamicMacrosDygma.h"
 #include "OverlayProcessing.h"
 #include "Kbd_manager.h"
@@ -406,6 +407,7 @@ void setup(void)
     Autoshift.reserve_storage();
     CapsWordTrigger.reserve_storage();
     Combos.reserve_storage();
+    DefaultLayer.reserve_storage();
 
     // Keep the HID begin after the Kaleidoscope setup.
     HID().begin();
